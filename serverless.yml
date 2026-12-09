@@ -16,13 +16,12 @@ service: escola-virtual-monitor
 #app: your-app-name
 #org: your-org-name
 
-
 useDotenv: true
 
 provider:
   name: aws
   region: eu-west-1
-  runtime: nodejs12.x
+  runtime: nodejs22.x
   stage: dev
 
   # you can add statements to the Lambda function's IAM Role here
@@ -35,17 +34,18 @@ provider:
           Resource:
             - ${env:SNS_TOPIC_ARN}
 
-plugins:
-  - serverless-offline
-
 # you can add packaging information here
 package:
   patterns:
-    - "!node_modules/puppeteer/.local-chromium/**"
+    - '!.env*'
+    - '!.git/**'
+    - '!.github/**'
+    - '!test/**'
+    - '!output/**'
 
 functions:
   track-students:
-    handler: handlers/track.main
+    handler: src/handler.handler
     events:
       # every day at 08:00
       - schedule: cron(0 8 ? * * *)
@@ -53,4 +53,9 @@ functions:
     environment:
       STUDENTS: ${env:STUDENTS}
       SNS_TOPIC_ARN: ${env:SNS_TOPIC_ARN}
-    timeout: 60
+      DELAY_BETWEEN_STUDENTS_MS: ${env:DELAY_BETWEEN_STUDENTS_MS, '5000'}
+      TIMEOUT_MS: ${env:TIMEOUT_MS, '30000'}
+    # Students are tracked one at a time with a delay in between (see DELAY_BETWEEN_STUDENTS_MS).
+    timeout: 300
+    # Chromium needs more than the 128 MB default.
+    memorySize: 1600
