@@ -1,8 +1,18 @@
 node_modules
-.env
+coverage
 
-# package directories
-jspm_packages
+# Secrets and local configuration: never commit credentials of any student.
+.env
+.env.*
+!.env.example
+
+# Anything the script writes (screenshots, dumps) goes here; it can hold personal data.
+output/
 
 # Serverless directories
 .serverless
+
+# IDE and OS files
+.idea
+.vscode
+.DS_Store
