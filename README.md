@@ -54,7 +54,7 @@ sls deploy
 | Script                            | What it does                                  |
 | --------------------------------- | --------------------------------------------- |
 | `npm run track`                   | Runs one tracking round locally               |
-| `npm run lint`                    | ESLint 9                                      |
+| `npm run lint`                    | ESLint 10                                     |
 | `npm run format` / `format:check` | Prettier                                      |
 | `npm test`                        | Vitest (mocked pages, no browser, no network) |
 | `npm run check`                   | lint + format check + tests                   |
